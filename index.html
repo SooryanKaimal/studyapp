@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Full A+ Science AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4F46E5">
+</head>
+<body>
+    <header>
+        <h1>🔬Science AI</h1>
+        <div id="user-info" class="hidden">
+            <span id="header-email"></span>
+            <button id="btn-logout" class="btn-small btn-danger">Logout</button>
+        </div>
+    </header>
+
+    <main id="app-container">
+        <section id="view-auth" class="view active">
+            <div class="card">
+                <h2>Login / Sign Up</h2>
+                <form id="auth-form">
+                    <input type="text" id="auth-name" placeholder="Full Name (for Signup only)">
+                    <input type="email" id="auth-email" placeholder="Email" required>
+                    <input type="password" id="auth-password" placeholder="Password" required>
+                    <div class="auth-buttons">
+                        <button type="submit" id="btn-login" class="btn-primary">Login</button>
+                        <button type="button" id="btn-signup" class="btn-secondary">Sign Up</button>
+                    </div>
+                    <p id="auth-error" class="error-text hidden"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="view-dashboard" class="view hidden">
+            <div class="dashboard-stats">
+                <div class="stat-card">🔥 Streak: <span id="stat-streak">0</span> days</div>
+                <div class="stat-card">📝 Tests Taken: <span id="stat-attempts">0</span></div>
+            </div>
+            
+            <div class="subjects-container">
+                <h2>Select a Subject</h2>
+                <div class="subject-grid">
+                    <button class="subject-card" data-subject="Physics">⚛️ Physics</button>
+                    <button class="subject-card" data-subject="Chemistry">🧪 Chemistry</button>
+                    <button class="subject-card" data-subject="Mathematics">📐 Mathematics</button>
+                    <button class="subject-card" data-subject="Biology">🧬 Biology</button>
+                </div>
+            </div>
+
+            <div class="weak-areas">
+                <h3>⚠️ Your Weak Chapters (< 60%)</h3>
+                <ul id="weak-chapters-list">
+                    </ul>
+            </div>
+        </section>
+
+        <section id="view-chapters" class="view hidden">
+            <button id="btn-back-dashboard" class="btn-small">⬅ Back to Dashboard</button>
+            <h2 id="chapter-subject-title">Subject</h2>
+            <div id="chapter-list" class="chapter-grid">
+                </div>
+        </section>
+
+        <section id="view-loading" class="view hidden">
+            <div class="loader">
+                <div class="spinner"></div>
+                <h3 id="loading-text">Generating Questions via AI...</h3>
+                <p>This might take up to 20 seconds.</p>
+            </div>
+        </section>
+
+        <section id="view-test" class="view hidden">
+            <div class="test-header">
+                <h2 id="test-title">Chapter Test</h2>
+                <div class="timer" id="test-timer">30:00</div>
+            </div>
+            <form id="test-form">
+                <div id="questions-container">
+                    </div>
+                <button type="submit" class="btn-primary btn-large">Submit Test</button>
+            </form>
+        </section>
+
+        <section id="view-result" class="view hidden">
+            <h2>Test Results</h2>
+            <div class="score-card" id="result-score-card">
+                Score: <span id="result-score">0</span> / 20
+                <p id="result-status"></p>
+            </div>
+            <div id="result-explanations" class="explanations-container">
+                </div>
+            <button id="btn-finish-review" class="btn-primary">Back to Dashboard</button>
+        </section>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js').catch(err => {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
